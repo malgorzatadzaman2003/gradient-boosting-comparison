@@ -1,7 +1,7 @@
 # Porównanie bibliotek gradient boostingu
-Projekt 2 – Uczenie Zespołowe. Implementacja planu finalnego z 08.12.2026.
+Projekt 2 – Uczenie Zespołowe - Implementacja.
 
-## Instalacja (macOS, Python 3.11 lub 3.12)
+## Instalacja (Python 3.11 lub 3.12)
 ```bash
 brew install libomp
 python3.11 -m venv .venv
@@ -36,5 +36,3 @@ Pełny eksperyment ma 44 zbiory, 10 foldów, 30 prób strojenia, 74840 dopasowa�
 ## Decyzje i ograniczenia
 Seed 42, jeden wątek domyślnie, wersje przypięte przez implementatora. W D wyłączono early stopping zgodnie z sekcją 7. P2 usuwa max_bin, bo exact nie używa histogramu. P1 usuwa limit głębokości zgodnie z tabelą 4. W CatBoost natywne statystyki mogą współistnieć z domyślnym one-hot dla małej liczby kategorii; P5 porównuje natywną obsługę z pełnym zewnętrznym one-hot. HGB ma limit 255 kategorii na cechę; jeśli realny zbiór go przekroczy, potrzebna jest uzgodniona zmiana metodologii. Duże drzewa S mogą wymagać dużo RAM. Nie wykonano pełnego benchmarku ani pobierania OpenML w środowisku przygotowania kodu. Smoke sprawdzono na dostępnych wersjach sklearn 1.8.0, XGB 3.1.3, LGBM 4.6.0, CatBoost 1.2.8; pełna instalacja przypiętych zależności wymaga weryfikacji lokalnej. Zapisz użycie AI w deklaracji projektu.
 
-## GitHub
-W pustym repozytorium: `git init`, `git add .`, `git commit -m "Implement gradient boosting benchmark"`, `git branch -M main`, `git remote add origin URL`, `git push -u origin main`. W istniejącym repo najpierw je sklonuj, utwórz branch i skopiuj pliki (bez .venv i bez .git), sprawdź git status, commit i push brancha.
